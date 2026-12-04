@@ -118,6 +118,12 @@ dialog.lb[open]{display:flex;flex-direction:column;align-items:center;justify-co
 .proj-open{font:inherit;font-size:11px;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);padding:0;cursor:pointer;white-space:nowrap}
 .note{margin:28px 0 0;font-size:12px;color:var(--muted);max-width:640px}
 .lb .tagline{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a9b95}
+.project-image .badge{display:block;color:var(--ink);font-size:9px;letter-spacing:.12em;line-height:1.4}
+.project-image .badge:before{content:none;display:none}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;cursor:zoom-in}
+.mosaic img{position:static;width:100%;height:100%;min-height:0;min-width:0;object-fit:cover}
+.project:hover .mosaic img{transform:none;filter:grayscale(100%)}
+.project .mosaic img:hover{filter:none}
 /* contact */
 .contact-panel{background:var(--panel);padding:54px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:end}
 .contact-panel h2{max-width:580px;margin:14px 0 18px}
@@ -223,7 +229,7 @@ footer a:hover{color:var(--ink)}
   <div class="section-head reveal"><div class="section-index">03 / Selected work</div><h2>Selected<br>photographs.</h2></div>
   <div class="projects">
     <!-- HOW TO ADD PROJECT PHOTOS: save your image in the images/ folder using the filename shown on each tile (project-1.jpg ... project-4.jpg). The tile switches from placeholder to photo automatically. Nothing to delete. -->
-    <article class="project reveal"><div class="project-image"><span class="badge">AI-generated concept art</span><span>Add<br>images/futuristic-penthouse.jpg</span><img src="images/futuristic-penthouse.jpg" alt="AI-generated concept art: a futuristic penthouse overlooking a neon city" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>Futuristic City</h3><p>AI-generated concept art · 2026</p></div><button class="proj-open" type="button" data-series="futuristic" aria-label="View the Futuristic City series (4 images)">View project ↗</button></div></article>
+    <article class="project reveal"><div class="project-image mosaic" data-series="futuristic"><span class="badge">AI-generated concept art</span><img src="images/futuristic-penthouse.jpg" alt="AI-generated concept art: a futuristic penthouse overlooking a neon city" loading="lazy" onerror="this.style.visibility='hidden'"><img src="images/futuristic-alley.jpg" alt="AI-generated concept art: a lone figure in a rain-slicked street between huge dark towers" loading="lazy" onerror="this.style.visibility='hidden'"><img src="images/futuristic-harbor.jpg" alt="AI-generated concept art: a daytime harbor with glass towers, palm trees and a small boat" loading="lazy" onerror="this.style.visibility='hidden'"><img src="images/futuristic-waterfront.jpg" alt="AI-generated concept art: a crowded night promenade by a river with neon billboards" loading="lazy" onerror="this.style.visibility='hidden'"></div><div class="project-caption"><div><h3>Futuristic City</h3><p>AI-generated concept art · 2026</p></div><button class="proj-open" type="button" data-series="futuristic" aria-label="View the Futuristic City series (4 images)">View project ↗</button></div></article>
     <article class="project reveal"><div class="project-image"><span>Add<br>images/project-2.jpg</span><img src="images/project-2.jpg" alt="Cover photo for On the street" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>[On the street]</h3><p>[Street / documentary] · [Year]</p></div><a href="#contact" aria-label="Ask about On the street">View project ↗</a></div></article>
     <article class="project reveal"><div class="project-image"><span>Add<br>images/project-3.jpg</span><img src="images/project-3.jpg" alt="Cover photo for In good light" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>[In good light]</h3><p>[Lifestyle / editorial] · [Year]</p></div><a href="#contact" aria-label="Ask about In good light">View project ↗</a></div></article>
     <article class="project reveal"><div class="project-image"><span>Add<br>images/project-4.jpg</span><img src="images/project-4.jpg" alt="Cover photo for Places" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>[Places]</h3><p>[Travel / architecture] · [Year]</p></div><a href="#contact" aria-label="Ask about Places">View project ↗</a></div></article>
@@ -334,6 +340,7 @@ const SERIES={futuristic:[
   {src:'images/futuristic-harbor.jpg',alt:'AI-generated concept art of a daytime harbor with glass towers, palm trees and a small boat',caption:'Harbor Skyline',ai:true},
   {src:'images/futuristic-waterfront.jpg',alt:'AI-generated concept art of a crowded night promenade by a river with neon billboards and hovering vehicles',caption:'Midnight Waterfront',ai:true}]};
 function open(i,l){list=l||vis;show(i);lb.showModal()}
+document.querySelectorAll('.mosaic').forEach(m=>m.addEventListener('click',e=>{const im=[...m.querySelectorAll('img')];open(Math.max(0,im.indexOf(e.target.closest('img'))),SERIES[m.dataset.series])}));
 document.querySelectorAll('.proj-open').forEach(b=>b.addEventListener('click',()=>open(0,SERIES[b.dataset.series])));
 function step(d){let i=cur,n=0;do{i=(i+d+list.length)%list.length;n++}while(list[i].bad&&n<list.length);show(i)}
 lb.querySelector('.x').addEventListener('click',()=>lb.close());
