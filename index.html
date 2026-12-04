@@ -114,6 +114,10 @@ dialog.lb[open]{display:flex;flex-direction:column;align-items:center;justify-co
 .lb button:hover{background:rgba(255,255,255,.2)}
 .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%}.lb .nx{right:18px;top:50%}
 
+.badge{position:absolute;left:12px;top:12px;z-index:1;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:5px 10px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.proj-open{font:inherit;font-size:11px;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);padding:0;cursor:pointer;white-space:nowrap}
+.note{margin:28px 0 0;font-size:12px;color:var(--muted);max-width:640px}
+.lb .tagline{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a9b95}
 /* contact */
 .contact-panel{background:var(--panel);padding:54px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:end}
 .contact-panel h2{max-width:580px;margin:14px 0 18px}
@@ -219,11 +223,12 @@ footer a:hover{color:var(--ink)}
   <div class="section-head reveal"><div class="section-index">03 / Selected work</div><h2>Selected<br>photographs.</h2></div>
   <div class="projects">
     <!-- HOW TO ADD PROJECT PHOTOS: save your image in the images/ folder using the filename shown on each tile (project-1.jpg ... project-4.jpg). The tile switches from placeholder to photo automatically. Nothing to delete. -->
-    <article class="project reveal"><div class="project-image"><span>Add<br>images/project-1.jpg</span><img src="images/project-1.jpg" alt="Cover photo for the portrait series" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>[Portrait series title]</h3><p>[Portraits / studio] · [Year]</p></div><a href="#contact" aria-label="Ask about the portrait series">View project ↗</a></div></article>
+    <article class="project reveal"><div class="project-image"><span class="badge">AI-generated concept art</span><span>Add<br>images/futuristic-penthouse.jpg</span><img src="images/futuristic-penthouse.jpg" alt="AI-generated concept art: a futuristic penthouse overlooking a neon city" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>Futuristic City</h3><p>AI-generated concept art · 2026</p></div><button class="proj-open" type="button" data-series="futuristic" aria-label="View the Futuristic City series (4 images)">View project ↗</button></div></article>
     <article class="project reveal"><div class="project-image"><span>Add<br>images/project-2.jpg</span><img src="images/project-2.jpg" alt="Cover photo for On the street" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>[On the street]</h3><p>[Street / documentary] · [Year]</p></div><a href="#contact" aria-label="Ask about On the street">View project ↗</a></div></article>
     <article class="project reveal"><div class="project-image"><span>Add<br>images/project-3.jpg</span><img src="images/project-3.jpg" alt="Cover photo for In good light" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>[In good light]</h3><p>[Lifestyle / editorial] · [Year]</p></div><a href="#contact" aria-label="Ask about In good light">View project ↗</a></div></article>
     <article class="project reveal"><div class="project-image"><span>Add<br>images/project-4.jpg</span><img src="images/project-4.jpg" alt="Cover photo for Places" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>[Places]</h3><p>[Travel / architecture] · [Year]</p></div><a href="#contact" aria-label="Ask about Places">View project ↗</a></div></article>
   </div>
+  <p class="note reveal"><strong>About the Futuristic City series:</strong> these images are AI-generated concept art, not photographs, inspired by the cyberpunk genre. Any fictional brand names shown belong to their respective owners, and this project is not affiliated with them.</p>
 </div></section>
 
 <section class="section" id="gallery"><div class="wrap">
@@ -247,7 +252,7 @@ footer a:hover{color:var(--ink)}
       <a href="mailto:hello@example.com">hello@example.com</a>
       <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://github.com/InvenTory50" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </div>
 </div></section>
@@ -255,7 +260,7 @@ footer a:hover{color:var(--ink)}
 
 <footer class="wrap">
   <span>© <span id="year"></span> Inven Tory</span>
-  <span>Photographed with intention, in Memphis</span>
+  <span>Photographed with intention, in Memphis · Concept art is AI-generated</span>
   <a href="#home">Back to top ↑</a>
 </footer>
 
@@ -263,7 +268,7 @@ footer a:hover{color:var(--ink)}
   <button class="x" type="button" aria-label="Close">×</button>
   <button class="pv" type="button" aria-label="Previous photo">‹</button>
   <img id="lb-img" alt="">
-  <p id="lb-cap"></p>
+  <p id="lb-cap"></p><p class="tagline" id="lb-tag" hidden>AI-generated concept art</p>
   <button class="nx" type="button" aria-label="Next photo">›</button>
 </dialog>
 
@@ -308,7 +313,7 @@ const PHOTOS=[
   {src:'images/gallery-6.jpg',alt:'Describe photo 6',caption:'[Title] · [Place, Year]',cat:'Travel'}
 ];
 const grid=document.getElementById('gallery-grid'),filters=document.getElementById('filters'),lb=document.getElementById('lb');
-const ratios=['4/5','1/1','3/4','4/3'];let vis=[],cur=0,activeCat='All';
+const ratios=['4/5','1/1','3/4','4/3'];let vis=[],list=[],cur=0,activeCat='All';
 function render(){
   vis=PHOTOS.filter(p=>activeCat==='All'||p.cat===activeCat);grid.innerHTML='';
   vis.forEach((p,i)=>{
@@ -322,9 +327,15 @@ function render(){
 }
 function setCat(c){activeCat=c;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));render()}
 ['All',...new Set(PHOTOS.map(p=>p.cat))].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.dataset.c=c;b.setAttribute('aria-pressed',c==='All');b.addEventListener('click',()=>setCat(c));filters.append(b)});
-function show(i){cur=i;const p=vis[i];document.getElementById('lb-img').src=p.src;document.getElementById('lb-img').alt=p.alt;document.getElementById('lb-cap').textContent=p.caption||''}
-function open(i){show(i);lb.showModal()}
-function step(d){let i=cur,n=0;do{i=(i+d+vis.length)%vis.length;n++}while(vis[i].bad&&n<vis.length);show(i)}
+function show(i){cur=i;const p=list[i];document.getElementById('lb-tag').hidden=!p.ai;document.getElementById('lb-img').src=p.src;document.getElementById('lb-img').alt=p.alt;document.getElementById('lb-cap').textContent=p.caption||''}
+const SERIES={futuristic:[
+  {src:'images/futuristic-penthouse.jpg',alt:'AI-generated concept art of a futuristic penthouse with a fireplace and a glowing control panel, overlooking a neon city',caption:'Skyline Penthouse',ai:true},
+  {src:'images/futuristic-alley.jpg',alt:'AI-generated concept art of a lone figure in a rain-slicked street between huge dark towers',caption:'Neon Alley',ai:true},
+  {src:'images/futuristic-harbor.jpg',alt:'AI-generated concept art of a daytime harbor with glass towers, palm trees and a small boat',caption:'Harbor Skyline',ai:true},
+  {src:'images/futuristic-waterfront.jpg',alt:'AI-generated concept art of a crowded night promenade by a river with neon billboards and hovering vehicles',caption:'Midnight Waterfront',ai:true}]};
+function open(i,l){list=l||vis;show(i);lb.showModal()}
+document.querySelectorAll('.proj-open').forEach(b=>b.addEventListener('click',()=>open(0,SERIES[b.dataset.series])));
+function step(d){let i=cur,n=0;do{i=(i+d+list.length)%list.length;n++}while(list[i].bad&&n<list.length);show(i)}
 lb.querySelector('.x').addEventListener('click',()=>lb.close());
 lb.querySelector('.pv').addEventListener('click',()=>step(-1));
 lb.querySelector('.nx').addEventListener('click',()=>step(1));
