@@ -177,7 +177,7 @@ footer a:hover{color:var(--ink)}
   <div class="section-head reveal"><div class="section-index">01 / About</div><h2>A little about<br>how I see.</h2></div>
   <div class="about-grid reveal">
     <div>
-      <p>I’m a visual storyteller based in Memphis, focused on how light, scale, and environment work together to make imagined places feel tangible. My projects range from heavy industrial machinery to sprawling futuristic skylines and serene utopian cities.</p>
+      <p>I’m a visual storyteller based in Memphis, focused on how light, scale, and environment work together to make imagined places feel tangible. My projects range from heavy industrial machinery to sprawling futuristic skylines, serene utopian cities, and jungle-world outposts.</p>
       <p>I direct AI-generated concept series, curating and refining each frame, and I look for the quiet human scale inside massive compositions.</p>
     </div>
     <div>
@@ -187,8 +187,8 @@ footer a:hover{color:var(--ink)}
         <div><dt>Focus</dt><dd>Worldbuilding &amp; visual direction</dd></div>
       </dl>
       <div class="statline">
-        <div class="stat"><strong>03</strong><span>Concept series</span></div>
-        <div class="stat"><strong>16</strong><span>Concept frames</span></div>
+        <div class="stat"><strong>04</strong><span>Concept series</span></div>
+        <div class="stat"><strong>20</strong><span>Concept frames</span></div>
       </div>
     </div>
   </div>
@@ -256,15 +256,22 @@ footer a:hover{color:var(--ink)}
     </article>
 
     <article class="project reveal">
-      <div class="project-image"><span class="ph">Next project<br>coming soon</span></div>
-      <div class="project-caption">
-        <div><h3>[Next project]</h3><p>[Type] · [Year]</p></div>
+      <div class="project-image mosaic" data-series="occupation">
+        <span class="badge">AI-generated concept art · 4 frames</span>
+        <img data-i="1" src="images/occupation-heart-tree-muster.jpg" alt="AI-generated concept art: helicopters circling a giant tree at dusk above rows of armored vehicles in a jungle clearing" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="0" src="images/occupation-clearing-outpost.jpg" alt="AI-generated concept art: an industrial outpost with landing pads sunk into dense alien jungle, with gunships in the haze" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="2" src="images/occupation-night-landing.jpg" alt="AI-generated concept art: a helicopter landing at a lit jungle outpost at night" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="3" src="images/occupation-window-on-the-pillars.jpg" alt="AI-generated concept art: a view from inside an aircraft over towering rock pillars and waterfalls" loading="lazy" onerror="this.style.visibility='hidden'">
       </div>
-      <p class="project-desc">[A short description of the project.]</p>
+      <div class="project-caption">
+        <div><h3>Jungle Occupation</h3><p>Military outpost &amp; environment concept art · 2026</p></div>
+        <button class="proj-open" type="button" data-series="occupation" aria-label="View the Jungle Occupation series (4 images)">View series (4) ↗</button>
+      </div>
+      <p class="project-desc">An industrial military outpost pressing into an alien rainforest: gunships, armored columns, and lit compounds dwarfed by living giants.</p>
     </article>
 
   </div>
-  <p class="note reveal"><strong>About the concept-art projects:</strong> Iron Frontier, Futuristic City, and Elysian Heights are AI-generated concept art, not photographs. Futuristic City is inspired by the cyberpunk genre, and any fictional brand names shown there belong to their respective owners and are not affiliated with this project.</p>
+  <p class="note reveal"><strong>About the concept-art projects:</strong> Iron Frontier, Futuristic City, Elysian Heights, and Jungle Occupation are AI-generated concept art, not photographs. Futuristic City is inspired by the cyberpunk genre and Jungle Occupation by science-fiction jungle-colony worlds. Any fictional brand names shown belong to their respective owners, and these projects are not affiliated with any film, game, or company.</p>
 </div></section>
 
 <section class="section" id="contact"><div class="wrap">
@@ -343,6 +350,11 @@ const SERIES={
     {src:'images/futuristic-alley.jpg',caption:'Neon Alley',alt:'AI-generated concept art: a lone figure in a rain-slicked street between huge dark towers'},
     {src:'images/futuristic-harbor.jpg',caption:'Harbor Skyline',alt:'AI-generated concept art: a daytime harbor with glass towers, palm trees and a small boat'},
     {src:'images/futuristic-waterfront.jpg',caption:'Midnight Waterfront',alt:'AI-generated concept art: a crowded night promenade by a river with neon billboards and hovering vehicles'}]},
+  'occupation':{title:'Jungle Occupation',items:[
+    {src:'images/occupation-clearing-outpost.jpg',caption:'Clearing Outpost',alt:'AI-generated concept art: an industrial outpost with landing pads and radio masts sunk into dense alien jungle, with gunships hanging in the haze near misty rock spires'},
+    {src:'images/occupation-heart-tree-muster.jpg',caption:'Heart Tree Muster',alt:'AI-generated concept art: a giant tree at dusk with helicopters circling it and rows of armored vehicles below among glowing blue and orange lights'},
+    {src:'images/occupation-night-landing.jpg',caption:'Night Landing',alt:'AI-generated concept art: a helicopter coming in over a lit jungle outpost with a watchtower at night'},
+    {src:'images/occupation-window-on-the-pillars.jpg',caption:'Window on the Pillars',alt:'AI-generated concept art: a view from inside an aircraft over towering rock pillars, waterfalls and mist, with a second helicopter flying ahead'}]},
   'elysian':{title:'Elysian Heights',items:[
     {src:'images/elysian-dusk-spires.jpg',caption:'Dusk Over the Spires',alt:'AI-generated concept art: an aerial view of a glowing city of slender towers under a sunset sky'},
     {src:'images/elysian-moonlit-terrace.jpg',caption:'Moonlit Terrace',alt:'AI-generated concept art: a curved white mansion above a glowing pool and lantern-lit gardens, with a large moon in the sky'},
