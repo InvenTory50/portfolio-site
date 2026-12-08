@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9e9e7">
-<meta name="description" content="Inven Tory is a photographer drawn to honest moments, thoughtful portraits, and the small details that make a story feel real.">
-<meta property="og:title" content="Inven Tory — Photography Portfolio">
-<meta property="og:description" content="Honest moments, thoughtful portraits, and stories found in the light.">
-<meta property="og:image" content="portrait.png">
+<meta name="description" content="Inven Tory is a visual storyteller exploring atmosphere, scale, and light across speculative worlds. AI-generated concept art series.">
+<meta property="og:title" content="Inven Tory — Concept Art Portfolio">
+<meta property="og:description" content="Atmosphere, monumental scale, and worlds found in the light.">
+<meta property="og:image" content="https://inventory50.github.io/portfolio-site/portrait.png">
 <meta property="og:type" content="website">
-<title>Inven Tory — Photography Portfolio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📷%3C/text%3E%3C/svg%3E">
+<title>Inven Tory — Concept Art Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✦%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset
 .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:10px;color:var(--muted);font-weight:600}
 .hero h1{font:500 clamp(48px,7vw,88px)/1.02 var(--serif);letter-spacing:-.05em;margin:24px 0}
 .hero h1 em{color:var(--muted)}
-.hero-copy{max-width:450px;color:var(--body);font-size:15px}
+.hero-copy{max-width:460px;color:var(--body);font-size:15px}
 .actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:22px;padding:13px 18px;font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s}
 .btn:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
@@ -65,7 +65,7 @@ h2{font:500 clamp(34px,5vw,58px)/1.1 var(--serif);letter-spacing:-.04em;margin:0
 h3{font:500 22px var(--serif);margin:0 0 6px}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .about-grid p{color:var(--body);margin:0 0 18px}
-.facts{display:grid;gap:0;margin:0;border-top:1px solid var(--line)}
+.facts{display:grid;margin:0;border-top:1px solid var(--line)}
 .facts div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
 .facts dt{color:var(--muted)}.facts dd{margin:0;text-align:right}
 .statline{display:flex;gap:40px;margin-top:32px}
@@ -82,49 +82,30 @@ h3{font:500 22px var(--serif);margin:0 0 6px}
 .project{min-width:0}
 .project-image{aspect-ratio:4/3;background:var(--tile);position:relative;display:grid;place-items:center;overflow:hidden;
   background-image:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--ink) 4%,transparent) 14px 15px)}
-.project-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:transform .5s,filter .5s}
-.project:hover .project-image img{transform:scale(1.04);filter:none}
-.project-image span{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:10px;text-align:center;line-height:2}
-.project-image span:before{content:"📷";display:block;font-size:22px;filter:grayscale(1);opacity:.6}
-.project-caption{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.project-image img{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;filter:grayscale(100%);transition:filter .4s}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;cursor:zoom-in}
+.mosaic img:hover{filter:none}
+.project:hover .mosaic img:not(:hover){filter:grayscale(100%)}
+.ph{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:10px;text-align:center;line-height:2}
+.ph:before{content:"✦";display:block;font-size:20px;opacity:.6}
+.badge{position:absolute;left:12px;top:12px;z-index:1;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:5px 10px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;line-height:1.4;pointer-events:none}
+.project-caption{display:flex;justify-content:space-between;align-items:start;gap:16px;padding:16px 0 12px}
 .project-caption p{margin:0;color:var(--muted);font-size:12px}
-.project-caption a{font-size:11px;border-bottom:1px solid var(--ink);white-space:nowrap}
+.project-desc{margin:0;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--body);font-size:13px;line-height:1.55}
+.proj-open{font:inherit;font-size:11px;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);padding:0;cursor:pointer;white-space:nowrap}
+.note{margin:28px 0 0;font-size:12px;color:var(--muted);max-width:680px}
 
-/* gallery */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.filters button{font:inherit;font-size:11px;letter-spacing:.06em;padding:8px 14px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;transition:.2s}
-.filters button:hover{color:var(--ink);border-color:var(--ink)}
-.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.gallery{columns:3;column-gap:14px}
-.shot{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:var(--tile);break-inside:avoid;position:relative;cursor:zoom-in;overflow:hidden}
-.shot img{display:block;width:100%;height:auto;filter:grayscale(100%);transition:transform .5s,filter .5s}
-.shot:hover img,.shot:focus-visible img{transform:scale(1.03);filter:none}
-.shot.missing{cursor:default;aspect-ratio:var(--r,4/5);display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;line-height:1.9;
-  background-image:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--ink) 4%,transparent) 14px 15px)}
-.shot.missing img{display:none}
-.shot.missing b{display:block;color:var(--ink);font-weight:600;letter-spacing:.04em;text-transform:none;font-size:11px}
-.hint{margin:22px 0 0;font-size:12px;color:var(--muted)}
-.hint code{background:var(--tile);padding:2px 6px;font-size:11px}
+/* viewer */
 dialog.lb{border:0;padding:0;background:transparent;width:100%;max-width:100vw;height:100%;max-height:100vh;color:#fff}
 dialog.lb::backdrop{background:rgba(8,8,8,.93)}
-dialog.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+dialog.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .lb img{max-width:min(92vw,1400px);max-height:78vh;object-fit:contain;display:block}
 .lb p{margin:0;font-size:13px;color:#cfcfca;text-align:center;padding:0 20px}
+.lb .tagline{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a9b95}
 .lb button{position:fixed;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;font-size:20px;width:46px;height:46px;cursor:pointer;transition:background .2s}
 .lb button:hover{background:rgba(255,255,255,.2)}
 .lb .x{top:18px;right:18px}.lb .pv{left:18px;top:50%}.lb .nx{right:18px;top:50%}
 
-.badge{position:absolute;left:12px;top:12px;z-index:1;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:5px 10px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-.proj-open{font:inherit;font-size:11px;background:none;border:0;border-bottom:1px solid var(--ink);color:var(--ink);padding:0;cursor:pointer;white-space:nowrap}
-.note{margin:28px 0 0;font-size:12px;color:var(--muted);max-width:640px}
-.lb .tagline{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a9b95}
-.project-image .badge{display:block;color:var(--ink);font-size:9px;letter-spacing:.12em;line-height:1.4}
-.project-image .badge:before{content:none;display:none}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;cursor:zoom-in}
-.mosaic img{position:static;width:100%;height:100%;min-height:0;min-width:0;object-fit:cover}
-.mosaic.three img:first-of-type{grid-row:span 2}
-.project:hover .mosaic img{transform:none;filter:grayscale(100%)}
-.project .mosaic img:hover{filter:none}
 /* contact */
 .contact-panel{background:var(--panel);padding:54px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:end}
 .contact-panel h2{max-width:580px;margin:14px 0 18px}
@@ -152,7 +133,6 @@ footer a:hover{color:var(--ink)}
 .about-grid{grid-template-columns:1fr;gap:22px}
 .skills{grid-template-columns:1fr 1fr}
 .projects{grid-template-columns:1fr}
-.gallery{columns:2}
 .lb .pv,.lb .nx{top:auto;bottom:18px}
 .contact-panel{padding:30px;grid-template-columns:1fr}
 }
@@ -169,7 +149,7 @@ footer a:hover{color:var(--ink)}
     <button class="theme" type="button" aria-label="Toggle light and dark theme">◐</button>
     <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">MENU +</button>
     <nav class="nav" id="navigation" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Work</a><a href="#gallery">Gallery</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Work</a>
       <a class="contact-link" href="#contact">Get in touch ↗</a>
     </nav>
   </div>
@@ -179,16 +159,16 @@ footer a:hover{color:var(--ink)}
 <main id="main">
 <section class="wrap hero" id="home">
   <div class="reveal">
-    <div class="eyebrow">Photographer · Visual storyteller · Curious mind</div>
-    <h1>Finding stories<br>in the <em>light.</em></h1>
-    <p class="hero-copy">Hello, I’m Inven — a photographer drawn to honest moments, thoughtful portraits, and the small details that make a story feel real. This is a collection of images and ideas I care about.</p>
+    <div class="eyebrow">AI-Directed Concept Art · Visual Storyteller · Worldbuilder</div>
+    <h1>Building worlds<br>in the <em>light.</em></h1>
+    <p class="hero-copy">Hello, I’m Inven — a visual creator drawn to monumental scale, atmospheric lighting, and grounded storytelling. This is a collection of speculative environments, industrial designs, and visual studies.</p>
     <div class="actions">
       <a class="btn" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
       <a class="btn secondary" href="#about">A little about me</a>
     </div>
   </div>
   <div class="portrait reveal">
-    <img src="portrait.png" width="1254" height="1254" alt="Illustrated portrait of Inven Tory holding a Canon camera in front of a mountain lake" fetchpriority="high" onerror="this.parentNode.classList.add('nophoto');this.remove()">
+    <img src="portrait.png" width="1254" height="1254" alt="Illustrated portrait of Inven Tory holding a camera in front of a mountain lake" fetchpriority="high" onerror="this.parentNode.classList.add('nophoto');this.remove()">
     <span class="tag">Capture · Create · Explore</span>
   </div>
 </section>
@@ -197,68 +177,106 @@ footer a:hover{color:var(--ink)}
   <div class="section-head reveal"><div class="section-index">01 / About</div><h2>A little about<br>how I see.</h2></div>
   <div class="about-grid reveal">
     <div>
-      <p>I’m a photographer based in Memphis, drawn to the way light, place, and people come together. My work moves between [portraiture / documentary / editorial photography] and the everyday moments in between.</p>
-      <p>When I’m not behind the camera, I’m usually [personal interest], collecting visual references, or planning the next photo walk.</p>
+      <p>I’m a visual storyteller based in Memphis, focused on how light, scale, and environment work together to make imagined places feel tangible. My projects range from heavy industrial machinery to sprawling futuristic skylines and serene utopian cities.</p>
+      <p>I direct AI-generated concept series, curating and refining each frame, and I look for the quiet human scale inside massive compositions.</p>
     </div>
     <div>
       <dl class="facts">
-        <div><dt>Currently</dt><dd>[Recent project or photo series]</dd></div>
+        <div><dt>Currently</dt><dd>Expanding the concept series</dd></div>
         <div><dt>Based in</dt><dd>Memphis, Tennessee</dd></div>
-        <div><dt>Available for</dt><dd>[Portraits, events, editorial]</dd></div>
+        <div><dt>Focus</dt><dd>Worldbuilding &amp; visual direction</dd></div>
       </dl>
       <div class="statline">
-        <div class="stat"><strong>[X]</strong><span>Years photographing</span></div>
-        <div class="stat"><strong>[Y]+</strong><span>Stories captured</span></div>
+        <div class="stat"><strong>03</strong><span>Concept series</span></div>
+        <div class="stat"><strong>16</strong><span>Concept frames</span></div>
       </div>
     </div>
   </div>
 </div></section>
 
 <section class="section" id="skills"><div class="wrap">
-  <div class="section-head reveal"><div class="section-index">02 / Skills</div><h2>Behind the<br>camera.</h2></div>
+  <div class="section-head reveal"><div class="section-index">02 / Skills</div><h2>Behind the<br>frames.</h2></div>
   <div class="skills reveal">
-    <div class="skill"><span>01 / Photography</span><strong>[Portrait photography]</strong></div>
-    <div class="skill"><span>02 / Photography</span><strong>[Documentary / street]</strong></div>
-    <div class="skill"><span>03 / Photography</span><strong>[Editorial / lifestyle]</strong></div>
-    <div class="skill"><span>04 / Post-production</span><strong>[Lightroom / Capture One]</strong></div>
-    <div class="skill"><span>05 / Post-production</span><strong>[Color grading / retouching]</strong></div>
-    <div class="skill"><span>06 / On set</span><strong>[Creative direction / collaboration]</strong></div>
+    <div class="skill"><span>01 / Concept Art</span><strong>Worldbuilding &amp; environment design</strong></div>
+    <div class="skill"><span>02 / Visual Direction</span><strong>Lighting, mood &amp; scale studies</strong></div>
+    <div class="skill"><span>03 / AI Workflows</span><strong>Iterative prompt direction &amp; curation</strong></div>
+    <div class="skill"><span>04 / Hard Surface</span><strong>AI-directed industrial &amp; vehicle concepts</strong></div>
+    <div class="skill"><span>05 / Composition</span><strong>Framing &amp; visual storytelling</strong></div>
+    <div class="skill"><span>06 / Finishing</span><strong>Series consistency &amp; tonal direction</strong></div>
   </div>
 </div></section>
 
 <section class="section" id="projects"><div class="wrap">
-  <div class="section-head reveal"><div class="section-index">03 / Selected work</div><h2>Selected<br>photographs.</h2></div>
+  <div class="section-head reveal"><div class="section-index">03 / Selected work</div><h2>Selected<br>projects.</h2></div>
   <div class="projects">
-    <!-- HOW TO ADD PROJECT PHOTOS: save your image in the images/ folder using the filename shown on each tile (project-1.jpg ... project-4.jpg). The tile switches from placeholder to photo automatically. Nothing to delete. -->
-    <article class="project reveal"><div class="project-image mosaic" data-series="futuristic"><span class="badge">AI-generated concept art</span><img src="images/futuristic-penthouse.jpg" alt="AI-generated concept art: a futuristic penthouse overlooking a neon city" loading="lazy" onerror="this.style.visibility='hidden'"><img src="images/futuristic-alley.jpg" alt="AI-generated concept art: a lone figure in a rain-slicked street between huge dark towers" loading="lazy" onerror="this.style.visibility='hidden'"><img src="images/futuristic-harbor.jpg" alt="AI-generated concept art: a daytime harbor with glass towers, palm trees and a small boat" loading="lazy" onerror="this.style.visibility='hidden'"><img src="images/futuristic-waterfront.jpg" alt="AI-generated concept art: a crowded night promenade by a river with neon billboards" loading="lazy" onerror="this.style.visibility='hidden'"></div><div class="project-caption"><div><h3>Futuristic City</h3><p>AI-generated concept art · 2026</p></div><button class="proj-open" type="button" data-series="futuristic" aria-label="View the Futuristic City series (4 images)">View project ↗</button></div></article>
-    <article class="project reveal"><div class="project-image mosaic" data-series="walkers"><span class="badge">AI-generated concept art</span><img src="images/walkers-ridge-walkers.jpg" alt="AI-generated concept art: giant gray walker platforms with glowing orange lights above a rover" loading="lazy" onerror="this.parentNode.classList.add('three');this.remove()"><img src="images/walkers-sentinels.jpg" alt="AI-generated concept art: two giant black-and-yellow walkers with camera-eye heads" loading="lazy" onerror="this.parentNode.classList.add('three');this.remove()"><img src="images/walkers-valley-foundry.jpg" alt="AI-generated concept art: tower-topped walkers over a green valley with small crawlers" loading="lazy" onerror="this.parentNode.classList.add('three');this.remove()"><img src="images/walkers-4.jpg" alt="AI-generated concept art: giant walkers on a snowy ridge at golden hour above a crawler convoy" loading="lazy" onerror="this.parentNode.classList.add('three');this.remove()"></div><div class="project-caption"><div><h3>Iron Frontier: Walkers</h3><p>AI-generated concept art · 2026</p></div><button class="proj-open" type="button" data-series="walkers" aria-label="View the Iron Frontier: Walkers series">View project ↗</button></div></article>
-    <article class="project reveal"><div class="project-image mosaic" data-series="diggers"><span class="badge">AI-generated concept art</span><img src="images/diggers-long-reach.jpg" alt="AI-generated concept art: a tracked yellow excavator with a very long articulated boom in a quarry" loading="lazy" onerror="this.parentNode.classList.add('three');this.remove()"><img src="images/diggers-ore-hauler.jpg" alt="AI-generated concept art: an enormous yellow transport lifted over crawlers on a rocky haul road" loading="lazy" onerror="this.parentNode.classList.add('three');this.remove()"><img src="images/diggers-canyon-excavator.jpg" alt="AI-generated concept art: a giant tracked digger with a drill arm in a canyon" loading="lazy" onerror="this.parentNode.classList.add('three');this.remove()"><img src="images/diggers-4.jpg" alt="AI-generated concept art: a giant excavator working in a floodlit quarry at night" loading="lazy" onerror="this.parentNode.classList.add('three');this.remove()"></div><div class="project-caption"><div><h3>Iron Frontier: Diggers</h3><p>AI-generated concept art · 2026</p></div><button class="proj-open" type="button" data-series="diggers" aria-label="View the Iron Frontier: Diggers series">View project ↗</button></div></article>
-    <article class="project reveal"><div class="project-image"><span>Add<br>images/project-4.jpg</span><img src="images/project-4.jpg" alt="Cover photo for Places" loading="lazy" onerror="this.remove()"></div><div class="project-caption"><div><h3>[Places]</h3><p>[Travel / architecture] · [Year]</p></div><a href="#contact" aria-label="Ask about Places">View project ↗</a></div></article>
-  </div>
-  <p class="note reveal"><strong>About the concept-art projects:</strong> Futuristic City and Iron Frontier are AI-generated concept art, not photographs. Any fictional brand names shown belong to their respective owners, and these projects are not affiliated with them.</p>
-</div></section>
 
-<section class="section" id="gallery"><div class="wrap">
-  <div class="section-head reveal"><div class="section-index">04 / Gallery</div><h2>More from<br>the archive.</h2></div>
-  <div class="reveal">
-    <div class="filters" id="filters" role="group" aria-label="Filter photos by category"></div>
-    <div class="gallery" id="gallery-grid"></div>
-    <p class="hint">Add photos: save them in <code>images/</code>, then edit the <code>PHOTOS</code> list at the bottom of this file (filename, description, caption, category).</p>
+    <article class="project reveal">
+      <div class="project-image mosaic" data-series="iron-frontier">
+        <span class="badge">AI-generated concept art · 8 frames</span>
+        <img data-i="6" src="images/walkers-4.jpg" alt="AI-generated concept art: giant walkers on a snowy ridge at golden hour above a crawler convoy" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="1" src="images/walkers-sentinels.jpg" alt="AI-generated concept art: two giant black-and-yellow walkers with camera-eye heads" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="3" src="images/diggers-long-reach.jpg" alt="AI-generated concept art: a tracked yellow excavator with a very long boom in a quarry" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="7" src="images/diggers-4.jpg" alt="AI-generated concept art: a giant excavator working in a floodlit quarry at night" loading="lazy" onerror="this.style.visibility='hidden'">
+      </div>
+      <div class="project-caption">
+        <div><h3>Iron Frontier</h3><p>Worldbuilding &amp; vehicle concept art · 2026</p></div>
+        <button class="proj-open" type="button" data-series="iron-frontier" aria-label="View the Iron Frontier series (8 images)">View series (8) ↗</button>
+      </div>
+      <p class="project-desc">Colossal walking platforms, long-reach quarry excavators, and heavy ore haulers working across rugged frontier terrain.</p>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image mosaic" data-series="futuristic">
+        <span class="badge">AI-generated concept art · 4 frames</span>
+        <img data-i="1" src="images/futuristic-alley.jpg" alt="AI-generated concept art: a lone figure in a rain-slicked street between huge dark towers" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="0" src="images/futuristic-penthouse.jpg" alt="AI-generated concept art: a futuristic penthouse overlooking a neon city" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="2" src="images/futuristic-harbor.jpg" alt="AI-generated concept art: a daytime harbor with glass towers, palm trees and a small boat" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="3" src="images/futuristic-waterfront.jpg" alt="AI-generated concept art: a crowded night promenade by a river with neon billboards" loading="lazy" onerror="this.style.visibility='hidden'">
+      </div>
+      <div class="project-caption">
+        <div><h3>Futuristic City</h3><p>Environment &amp; atmosphere concept art · 2026</p></div>
+        <button class="proj-open" type="button" data-series="futuristic" aria-label="View the Futuristic City series (4 images)">View series (4) ↗</button>
+      </div>
+      <p class="project-desc">Rain-slicked megacity canyons, sunlit harbors, and neon waterfronts, studied through architecture and light.</p>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image mosaic" data-series="elysian">
+        <span class="badge">AI-generated concept art · 4 frames</span>
+        <img data-i="0" src="images/elysian-dusk-spires.jpg" alt="AI-generated concept art: an aerial view of a glowing city of slender towers at dusk" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="1" src="images/elysian-moonlit-terrace.jpg" alt="AI-generated concept art: a white mansion terrace above a glowing pool under a large moon" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="2" src="images/elysian-grand-axis.jpg" alt="AI-generated concept art: a green valley city with a central canal and two tall spires" loading="lazy" onerror="this.style.visibility='hidden'">
+        <img data-i="3" src="images/elysian-cloud-terraces.jpg" alt="AI-generated concept art: floating garden terraces with waterfalls above a sea of clouds" loading="lazy" onerror="this.style.visibility='hidden'">
+      </div>
+      <div class="project-caption">
+        <div><h3>Elysian Heights</h3><p>Utopian city &amp; scenic concept art · 2026</p></div>
+        <button class="proj-open" type="button" data-series="elysian" aria-label="View the Elysian Heights series (4 images)">View series (4) ↗</button>
+      </div>
+      <p class="project-desc">A high-class, peaceful counterpoint: white stone, gardens, and warm light across valleys, terraces, and cities in the clouds.</p>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image"><span class="ph">Next project<br>coming soon</span></div>
+      <div class="project-caption">
+        <div><h3>[Next project]</h3><p>[Type] · [Year]</p></div>
+      </div>
+      <p class="project-desc">[A short description of the project.]</p>
+    </article>
+
   </div>
+  <p class="note reveal"><strong>About the concept-art projects:</strong> Iron Frontier, Futuristic City, and Elysian Heights are AI-generated concept art, not photographs. Futuristic City is inspired by the cyberpunk genre, and any fictional brand names shown there belong to their respective owners and are not affiliated with this project.</p>
 </div></section>
 
 <section class="section" id="contact"><div class="wrap">
   <div class="contact-panel reveal">
     <div>
-      <div class="section-index">05 / Say hello</div>
-      <h2>Let’s make<br>something memorable.</h2>
-      <p>Have a portrait session, event, or creative project in mind? Tell me a little about it.</p>
-      <a class="btn" href="mailto:hello@example.com?subject=Photography%20inquiry">Write me a note ↗</a>
+      <div class="section-index">04 / Say hello</div>
+      <h2>Let’s build<br>something memorable.</h2>
+      <p>Have a creative collaboration, visual direction project, or worldbuilding idea in mind? Tell me a little about it.</p>
+      <a class="btn" href="mailto:hello@example.com?subject=Creative%20inquiry">Write me a note ↗</a>
     </div>
     <div class="contact-details">
       <a href="mailto:hello@example.com">hello@example.com</a>
-      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
       <a href="https://github.com/InvenTory50" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </div>
@@ -267,16 +285,17 @@ footer a:hover{color:var(--ink)}
 
 <footer class="wrap">
   <span>© <span id="year"></span> Inven Tory</span>
-  <span>Photographed with intention, in Memphis · Concept art is AI-generated</span>
+  <span>Concept art is AI-generated · Based in Memphis</span>
   <a href="#home">Back to top ↑</a>
 </footer>
 
-<dialog class="lb" id="lb" aria-label="Photo viewer">
+<dialog class="lb" id="lb" aria-label="Artwork viewer">
   <button class="x" type="button" aria-label="Close">×</button>
-  <button class="pv" type="button" aria-label="Previous photo">‹</button>
+  <button class="pv" type="button" aria-label="Previous image">‹</button>
   <img id="lb-img" alt="">
-  <p id="lb-cap"></p><p class="tagline" id="lb-tag" hidden>AI-generated concept art</p>
-  <button class="nx" type="button" aria-label="Next photo">›</button>
+  <p id="lb-cap"></p>
+  <p class="tagline" id="lb-tag"></p>
+  <button class="nx" type="button" aria-label="Next image">›</button>
 </dialog>
 
 <script>
@@ -307,61 +326,52 @@ const links=[...nav.querySelectorAll('a[href^="#"]')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s=>spy.observe(s));
 
-// ===== GALLERY =====
-// To add a photo: save it in images/ and add a line below.
-// src = file path, alt = what's in the photo (for screen readers), caption = text under it in the viewer, cat = filter group.
-// Missing files show a labelled placeholder, so you can leave unused lines in until you have the photo.
-const PHOTOS=[
-  {src:'images/gallery-1.jpg',alt:'Describe photo 1',caption:'[Title] · [Place, Year]',cat:'Portraits'},
-  {src:'images/gallery-2.jpg',alt:'Describe photo 2',caption:'[Title] · [Place, Year]',cat:'Street'},
-  {src:'images/gallery-3.jpg',alt:'Describe photo 3',caption:'[Title] · [Place, Year]',cat:'Travel'},
-  {src:'images/gallery-4.jpg',alt:'Describe photo 4',caption:'[Title] · [Place, Year]',cat:'Portraits'},
-  {src:'images/gallery-5.jpg',alt:'Describe photo 5',caption:'[Title] · [Place, Year]',cat:'Street'},
-  {src:'images/gallery-6.jpg',alt:'Describe photo 6',caption:'[Title] · [Place, Year]',cat:'Travel'}
-];
-const grid=document.getElementById('gallery-grid'),filters=document.getElementById('filters'),lb=document.getElementById('lb');
-const ratios=['4/5','1/1','3/4','4/3'];let vis=[],list=[],cur=0,activeCat='All';
-function render(){
-  vis=PHOTOS.filter(p=>activeCat==='All'||p.cat===activeCat);grid.innerHTML='';
-  vis.forEach((p,i)=>{
-    const b=document.createElement('button');b.type='button';b.className='shot';b.style.setProperty('--r',ratios[i%ratios.length]);
-    b.setAttribute('aria-label','Open photo: '+p.alt);
-    const im=new Image();im.src=p.src;im.alt=p.alt;im.loading='lazy';
-    const miss=()=>{p.bad=true;b.classList.add('missing');b.removeAttribute('aria-label');b.disabled=true;b.insertAdjacentHTML('beforeend','<span>Add<b>'+p.src+'</b></span>')};
-    if(p.bad)miss();else im.onerror=miss;
-    b.append(im);b.addEventListener('click',()=>open(i));grid.append(b);
-  });
+// ===== CONCEPT ART SERIES =====
+// To add an image to a series: save it in images/ and add a line to that series' list below.
+const SERIES={
+  'iron-frontier':{title:'Iron Frontier',items:[
+    {src:'images/walkers-ridge-walkers.jpg',caption:'Ridge Walkers',alt:'AI-generated concept art: giant gray walker platforms with glowing orange lights above a six-wheeled rover'},
+    {src:'images/walkers-sentinels.jpg',caption:'Sentinels',alt:'AI-generated concept art: two giant black-and-yellow walkers with camera-eye heads'},
+    {src:'images/walkers-valley-foundry.jpg',caption:'Valley Foundry',alt:'AI-generated concept art: tower-topped walkers over a green valley with small crawlers'},
+    {src:'images/diggers-long-reach.jpg',caption:'The Long Reach',alt:'AI-generated concept art: a tracked yellow excavator with a very long articulated boom in a quarry'},
+    {src:'images/diggers-ore-hauler.jpg',caption:'Ore Hauler',alt:'AI-generated concept art: an enormous yellow transport lifted over crawlers on a rocky haul road'},
+    {src:'images/diggers-canyon-excavator.jpg',caption:'Canyon Excavator',alt:'AI-generated concept art: a giant tracked digger with a drill arm in a canyon'},
+    {src:'images/walkers-4.jpg',caption:'Summit Convoy',alt:'AI-generated concept art: giant walkers with glowing windows on a snowy ridge at golden hour above a crawler convoy'},
+    {src:'images/diggers-4.jpg',caption:'Night Shift',alt:'AI-generated concept art: a giant excavator working in a floodlit quarry at night'}]},
+  'futuristic':{title:'Futuristic City',items:[
+    {src:'images/futuristic-penthouse.jpg',caption:'Skyline Penthouse',alt:'AI-generated concept art: a futuristic penthouse with a fireplace and control panel overlooking a neon city'},
+    {src:'images/futuristic-alley.jpg',caption:'Neon Alley',alt:'AI-generated concept art: a lone figure in a rain-slicked street between huge dark towers'},
+    {src:'images/futuristic-harbor.jpg',caption:'Harbor Skyline',alt:'AI-generated concept art: a daytime harbor with glass towers, palm trees and a small boat'},
+    {src:'images/futuristic-waterfront.jpg',caption:'Midnight Waterfront',alt:'AI-generated concept art: a crowded night promenade by a river with neon billboards and hovering vehicles'}]},
+  'elysian':{title:'Elysian Heights',items:[
+    {src:'images/elysian-dusk-spires.jpg',caption:'Dusk Over the Spires',alt:'AI-generated concept art: an aerial view of a glowing city of slender towers under a sunset sky'},
+    {src:'images/elysian-moonlit-terrace.jpg',caption:'Moonlit Terrace',alt:'AI-generated concept art: a curved white mansion above a glowing pool and lantern-lit gardens, with a large moon in the sky'},
+    {src:'images/elysian-grand-axis.jpg',caption:'The Grand Axis',alt:'AI-generated concept art: a green valley city with a central canal, domed palaces and two tall spires between mountains'},
+    {src:'images/elysian-cloud-terraces.jpg',caption:'Cloud Terraces',alt:'AI-generated concept art: floating garden terraces with waterfalls and tall spires above a sea of clouds'}]}
+};
+
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap'),lbTag=document.getElementById('lb-tag');
+let cur=null,idx=0,opener=null;
+function show(i){
+  const s=SERIES[cur],p=s.items[i];idx=i;
+  lbImg.src=p.src;lbImg.alt=p.alt;
+  lbCap.textContent=p.caption+' ('+(i+1)+' / '+s.items.length+')';
+  lbTag.textContent='AI-generated concept art · '+s.title;
 }
-function setCat(c){activeCat=c;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));render()}
-['All',...new Set(PHOTOS.map(p=>p.cat))].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.dataset.c=c;b.setAttribute('aria-pressed',c==='All');b.addEventListener('click',()=>setCat(c));filters.append(b)});
-function show(i){cur=i;const p=list[i];document.getElementById('lb-tag').hidden=!p.ai;document.getElementById('lb-img').src=p.src;document.getElementById('lb-img').alt=p.alt;document.getElementById('lb-cap').textContent=p.caption||''}
-const SERIES={futuristic:[
-  {src:'images/futuristic-penthouse.jpg',alt:'AI-generated concept art of a futuristic penthouse with a fireplace and a glowing control panel, overlooking a neon city',caption:'Skyline Penthouse',ai:true},
-  {src:'images/futuristic-alley.jpg',alt:'AI-generated concept art of a lone figure in a rain-slicked street between huge dark towers',caption:'Neon Alley',ai:true},
-  {src:'images/futuristic-harbor.jpg',alt:'AI-generated concept art of a daytime harbor with glass towers, palm trees and a small boat',caption:'Harbor Skyline',ai:true},
-  {src:'images/futuristic-waterfront.jpg',alt:'AI-generated concept art of a crowded night promenade by a river with neon billboards and hovering vehicles',caption:'Midnight Waterfront',ai:true}]};
-SERIES.walkers=[
-  {src:'images/walkers-ridge-walkers.jpg',alt:'AI-generated concept art of giant gray walker platforms with glowing orange lights above a six-wheeled rover',caption:'Ridge Walkers',ai:true},
-  {src:'images/walkers-sentinels.jpg',alt:'AI-generated concept art of two giant black-and-yellow walkers with camera-eye heads',caption:'Sentinels',ai:true},
-  {src:'images/walkers-valley-foundry.jpg',alt:'AI-generated concept art of tower-topped walkers over a green valley with small crawlers',caption:'Valley Foundry',ai:true},
-  {src:'images/walkers-4.jpg',alt:'AI-generated concept art of giant walkers with glowing windows on a snowy ridge at golden hour, with a convoy of yellow crawlers climbing a mountain road',caption:'Summit Convoy',ai:true,opt:true}];
-SERIES.diggers=[
-  {src:'images/diggers-long-reach.jpg',alt:'AI-generated concept art of a tracked yellow excavator with a very long articulated boom in a quarry',caption:'The Long Reach',ai:true},
-  {src:'images/diggers-ore-hauler.jpg',alt:'AI-generated concept art of an enormous yellow transport lifted over crawlers on a rocky haul road',caption:'Ore Hauler',ai:true},
-  {src:'images/diggers-canyon-excavator.jpg',alt:'AI-generated concept art of a giant tracked digger with a drill arm in a canyon',caption:'Canyon Excavator',ai:true},
-  {src:'images/diggers-4.jpg',alt:'AI-generated concept art of a giant tracked excavator working in a floodlit quarry at night, with sparks and small bulldozers in the distance',caption:'Night Shift',ai:true,opt:true}];
-// optional images: skipped in the viewer until the file exists
-Object.values(SERIES).flat().forEach(it=>{if(it.opt){const t=new Image();t.onerror=()=>{it.bad=true};t.src=it.src}});
-function open(i,l){list=l||vis;show(i);lb.showModal()}
-document.querySelectorAll('.mosaic').forEach(m=>m.addEventListener('click',e=>{const im=[...m.querySelectorAll('img')];open(Math.max(0,im.indexOf(e.target.closest('img'))),SERIES[m.dataset.series])}));
-document.querySelectorAll('.proj-open').forEach(b=>b.addEventListener('click',()=>open(0,SERIES[b.dataset.series])));
-function step(d){let i=cur,n=0;do{i=(i+d+list.length)%list.length;n++}while(list[i].bad&&n<list.length);show(i)}
+function openSeries(key,i,from){cur=key;opener=from||null;show(i||0);lb.showModal()}
+function step(d){const n=SERIES[cur].items.length;show((idx+d+n)%n)}
+
+document.querySelectorAll('.proj-open').forEach(b=>b.addEventListener('click',()=>openSeries(b.dataset.series,0,b)));
+document.querySelectorAll('.mosaic').forEach(m=>m.addEventListener('click',e=>{
+  const im=e.target.closest('img');
+  openSeries(m.dataset.series,im?+im.dataset.i||0:0,m.closest('.project').querySelector('.proj-open'));
+}));
 lb.querySelector('.x').addEventListener('click',()=>lb.close());
 lb.querySelector('.pv').addEventListener('click',()=>step(-1));
 lb.querySelector('.nx').addEventListener('click',()=>step(1));
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
-render();
+lb.addEventListener('close',()=>{if(opener)opener.focus()});
 </script>
 </body>
 </html>
