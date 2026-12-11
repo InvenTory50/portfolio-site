@@ -2,7 +2,7 @@
 
 A personal portfolio site of AI-generated concept art: speculative worlds, industrial designs, and atmospheric environment studies.
 
-**Live site:** https://inventory50.github.io/portfolio-site/
+- [Portfolio Site](https://inventory50.github.io/portfolio-site/): AI-generated concept art portfolio with four speculative-world series
 
 ![Portrait of Inven Tory](portrait.jpg)
 
