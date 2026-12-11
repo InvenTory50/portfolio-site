@@ -4,7 +4,7 @@ A personal portfolio site of AI-generated concept art: speculative worlds, indus
 
 **Live site:** https://inventory50.github.io/portfolio-site/
 
-![Portrait of Inven Tory](portrait.jpg)
+<img src="https://inventory50.github.io/portfolio-site/portrait.jpg" alt="Portrait of Inven Tory" width="200">
 
 ## Projects
 
